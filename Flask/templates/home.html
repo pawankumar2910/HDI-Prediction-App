@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Development Index | A Comprehensive Measure of Well-Being</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="dot-field"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="dot"></span> HDI Predictor
+      </a>
+      <a class="btn" href="{{ url_for('predict_page') }}">Predict &rarr;</a>
+    </div>
+
+    <p class="eyebrow">A Comprehensive Measure of Well-Being</p>
+    <h1 class="hero-title">Human Development Index</h1>
+    <p class="lede">
+      The Human Development Index (HDI) looks past GDP alone to capture how a country
+      is really doing &mdash; blending life expectancy, education, and income into a
+      single, comparable score. This tool uses a machine learning model trained on
+      those same indicators to estimate a country's HDI and classify it into one of
+      four development tiers: Low, Medium, High, or Very High.
+    </p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="k">3</div>
+        <div class="l">Core dimensions &mdash; health, education, income</div>
+      </div>
+      <div class="metric">
+        <div class="k">4</div>
+        <div class="l">HDI tiers &mdash; Low to Very High</div>
+      </div>
+      <div class="metric">
+        <div class="k">ML</div>
+        <div class="l">Linear regression prediction engine</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How it works</h2>
+      <p class="sub">Give the model a country's life expectancy, schooling, income, and internet access &mdash; it returns a predicted HDI score and tier.</p>
+      <a class="btn" href="{{ url_for('predict_page') }}">Get a prediction &rarr;</a>
+    </div>
+
+    <footer class="foot">Trained with scikit-learn &middot; Served with Flask</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Predict HDI | Human Development Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="dot-field"></div>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="dot"></span> HDI Predictor
+      </a>
+      <a class="btn ghost" href="{{ url_for('home') }}">&larr; Home</a>
+    </div>
+
+    <p class="eyebrow">Run a prediction</p>
+    <h1 class="hero-title" style="font-size: clamp(1.6rem, 4vw, 2.2rem);">Enter the country's indicators</h1>
+
+    <div class="card">
+      <h2>Country indicators</h2>
+      <p class="sub">Values feed directly into the trained regression model.</p>
+
+      <form action="{{ url_for('predict') }}" method="post">
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" name="country" required>
+            <option value="" disabled selected>Select the name of the country</option>
+            {% for name, code in countries %}
+            <option value="{{ code }}">{{ name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="life_expectancy">Life expectancy</label>
+            <input type="number" step="0.1" min="30" max="85" id="life_expectancy" name="life_expectancy" placeholder="e.g. 72.0" required />
+            <div class="hint">Valid range: 30&ndash;85 years</div>
+          </div>
+          <div class="field">
+            <label for="mean_schooling">Mean years of schooling</label>
+            <input type="number" step="0.1" min="1" max="15" id="mean_schooling" name="mean_schooling" placeholder="e.g. 8.5" required />
+            <div class="hint">Valid range: 1&ndash;15 years</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="gni">GNI per capita</label>
+            <input type="number" step="1" min="500" max="90000" id="gni" name="gni" placeholder="e.g. 15000" required />
+            <div class="hint">Valid range: 500&ndash;90,000 (PPP $)</div>
+          </div>
+          <div class="field">
+            <label for="internet_users">Internet users</label>
+            <input type="number" step="0.1" min="0" max="100" id="internet_users" name="internet_users" placeholder="e.g. 45" required />
+            <div class="hint">% of population online (0&ndash;100)</div>
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn">Predict HDI</button>
+        </div>
+      </form>
+    </div>
+
+    <footer class="foot">The model was trained on life expectancy, schooling, income, and internet access.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your HDI Result | Human Development Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="dot-field"></div>
+  <div class="result-shell">
+    <div class="result-card">
+      <p class="eyebrow" style="display:flex;">Prediction result</p>
+      <h1>Human Development Index</h1>
+      <p class="tagline">A machine learning web application using Flask</p>
+
+      <span class="badge {{ tier_class }}">{{ tier_label }}</span>
+      <div class="score">{{ score }}</div>
+      <div class="score-label">Predicted HDI score (0&ndash;1 scale)</div>
+
+      <div class="result-actions">
+        <a class="btn" href="{{ url_for('predict_page') }}">Run another prediction</a>
+        <a class="btn ghost" href="{{ url_for('home') }}">Back home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
